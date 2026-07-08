@@ -1,5 +1,6 @@
 export default () => ({
   app: {
+    name: 'Finance Plaform API',
     nodeEnv: process.env.NODE_ENV,
     port: parseInt(process.env.PORT ?? '3002', 10),
   },
@@ -20,5 +21,7 @@ export default () => ({
   jwt: {
     secret: process.env.JWT_SECRET,
     refreshSecret: process.env.JWT_REFRESH_SECRET,
+    expiresIn: process.env.JWT_EXPIRES_IN ?? '1h',
+    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN ?? '7d',
   },
 });

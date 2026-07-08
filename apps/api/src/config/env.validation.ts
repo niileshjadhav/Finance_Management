@@ -5,7 +5,7 @@ export const envValidationSchema = Joi.object({
     .valid('development', 'production', 'test')
     .required(),
 
-  PORT: Joi.number().required(),
+  PORT: Joi.number().default(3002),
 
   DATABASE_HOST: Joi.string().required(),
 
@@ -21,7 +21,11 @@ export const envValidationSchema = Joi.object({
 
   REDIS_PORT: Joi.number().required(),
 
-  JWT_SECRET: Joi.string().required(),
+  JWT_SECRET: Joi.string().min(10).required(),
 
-  JWT_REFRESH_SECRET: Joi.string().required(),
+  JWT_REFRESH_SECRET: Joi.string().min(10).required(),
+
+  JWT_EXPIRES_IN: Joi.string().default('1h'),
+
+  JWT_REFRESH_EXPIRES_IN: Joi.string().default('7d'),
 });
