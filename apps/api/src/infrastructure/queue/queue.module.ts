@@ -1,30 +1,27 @@
 import { Module } from "@nestjs/common";
-import { ConfigModule } from "@nestjs/config";
-import { ConfigService } from "@nestjs/config";
 import { BullModule } from "@nestjs/bullmq";
+import { getBullConfig } from "./queue.config";
+import { QueueService } from "./queue.service";
+import { ConfigService } from "@nestjs/config/dist/config.service";
 
 @Module({
   imports: [
     BullModule.forRootAsync({
-      imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        connection: {
-          host: configService.getOrThrow<string>("REDIS_HOST"),
-          port: configService.getOrThrow<number>("REDIS_PORT"),
-        },
-        defaultJobOptions: {
-            removeOnComplete: 100,
-            removeOnFail: 1000,
-            attempts: 3,
-            backoff: {
-                type: 'exponential',
-                delay: 3000,
-            },
-        },
-      }),
+      useFactory: getBullConfig,
     }),
+
+    BullModule.registerQueue(
+      {name: 'email'},
+      {name: 'notification'},
+      { name: 'ai' },
+      { name: 'audit' },
+      { name: 'csv-import' },
+      { name: 'csv-export' },
+      { name: 'recurring-transaction' },
+    ),
   ],
-  exports: [BullModule],
+  providers: [QueueService],
+  exports: [BullModule, QueueService],
 })
 export class QueueModule {}

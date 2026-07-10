@@ -22,6 +22,6 @@ import { LoggerService } from "./logger.service";
         },
         LoggerService,
     ],
-    exports: [LOGGER],
+    exports: [LOGGER, LoggerService],
 })
 export class LoggerModule {}
